@@ -8,34 +8,71 @@ void main(){
   gl_Position = vec4(uv * 2. - 1., 0., 1.);
 }`
 
-// Asymmetric falloff gives each fold a lit face and a narrow shadow edge.
+// WebGL adaptation of quieter.email's landing shader (see quieter-LICENSE).
 const fragment = `#version 300 es
 precision highp float;
 in vec2 uv;
 uniform float time;
+uniform float aspect;
 out vec4 color;
 
-float fold(float d, float width) {
-  return exp(-abs(d) * (d > 0. ? 1. : 6.) / width);
+float noiseAt(vec2 cell) {
+  vec3 p = fract(cell.xyx * .1031);
+  p += dot(p, p.yzx + 33.33);
+  return fract((p.x + p.y) * p.z);
 }
 
-void main(){
-  float x = uv.x, y = uv.y;
-  float t = time * .095;
-  float a = x - .72 + .04 * sin(t);
-  float ridge = .44 + 1.15*a + .13*sin(8.*a+t*.7) + .035*cos(12.*x+t);
-  float d = y - ridge;
-  float glow = exp(-10.*d*d);
-  float light = .19*glow + .62*fold(d,.14);
-  light += .34*fold(d-.085-.09*sin(8.*x+t),.18);
-  light += .46*fold(d+.24+.19*cos(x*8.-t*.8),.085);
-  light += .24*fold(d+.31+.21*cos(x*8.-t*.8),.12);
-  light += .22*fold(d-.38+.28*cos(x*6.+t*.4),.16);
-  light *= smoothstep(.27,.83,x) * (.77+.23*cos(10.*x+3.*y+t));
-  vec3 blue = vec3(.32,.54,.88);
-  vec3 rgb = vec3(.019,.023,.035) + light*mix(blue,vec3(.94,.98,1.),smoothstep(.2,1.1,light));
-  float grain = fract(52.9829189 * fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;
-  color = vec4(rgb+grain*(.017+.19*sqrt(light)),1.);
+vec3 gradient(float x) {
+  vec3 c = mix(vec3(.008,.016,.039), vec3(.039,.090,.157), min(x/.24, 1.));
+  c = mix(c, vec3(.173,.290,.420), clamp((x-.24)/.22,0.,1.));
+  c = mix(c, vec3(.525,.663,.792), clamp((x-.46)/.28,0.,1.));
+  return mix(c, vec3(.863,.925,.984), max(0.,(x-.74)/.26));
+}
+
+float glow(vec2 p) {
+  return exp(-dot(p,p));
+}
+
+// Each ribbon has its own offset, width, gain and peak along the axis.
+float ribbon(vec2 p, float spread, vec4 shape, vec2 phase) {
+  float center = shape.x * spread + .077 * sin(p.x*2.3 + phase.x);
+  float width = shape.y * (1. + .4*sin(p.x*1.6 + phase.y));
+  float along = (p.x-shape.w)/.75;
+  float across = (p.y-center)/max(width,.08);
+  return min(.98, shape.z * (.18+.82*exp(-along*along)) * exp(-across*across));
+}
+
+void main() {
+  float wide = smoothstep(.6,1.3,aspect);
+  vec2 center = uv-.5;
+  vec2 p = aspect < .85 ? vec2(center.y,-center.x)*vec2(1.8,1.6) : center*vec2(mix(1.15,1.7,wide),2.1);
+  vec4 phase = vec4(1.763,5.323,2.889,3.323) + time*vec4(.043,-.060,.051,-.034);
+  vec2 q = p + .12*vec2(
+    sin(p.y*2.1+phase.x) + .5*sin(p.x*1.7-p.y*1.1+phase.y),
+    sin(p.x*1.9+phase.z) + .5*sin(p.y*1.6+p.x*1.3+phase.w)
+  );
+  vec2 axis = mat2(.986,-.167,.167,.986)*q;
+  axis.y -= .22*sin(axis.x*1.7+phase.x);
+  float spread = mix(.45,1.,smoothstep(-1.1,1.,axis.x));
+  vec2 drift = time*vec2(.068,-.051);
+  float a = ribbon(axis,spread,vec4(-.58,.345,.95,.79),vec2(3.033,4.733)+drift);
+  float b = ribbon(axis,spread,vec4(.019,.46,1.,-.828),vec2(1.869,2.881)-drift);
+  float c = ribbon(axis,spread,vec4(.87,.45,.65,.55),vec2(.365,5.325)+drift);
+  float light = 1.-(1.-a)*(1.-b)*(1.-c);
+  light += .05*(glow((p-vec2(.5,-.1))/vec2(.9,.6))+glow((p-vec2(-.6,.3))/vec2(.7,.5)));
+
+  float shade = glow(p/vec2(.65,.8));
+  light = pow(clamp(light*(1.-.85*shade)*.92,0.,1.),1.6);
+  vec3 rgb = gradient(light);
+  vec3 hue = mix(vec3(.247,.498,.769), vec3(.294,.435,.816), b/(a+b+c+.001));
+  vec3 weights = vec3(.2126,.7152,.0722);
+  rgb = mix(rgb, hue*dot(rgb,weights)/dot(hue,weights), .3*(1.-.7*smoothstep(.6,1.,light)));
+
+  // Keep the film grain fixed as the light moves through it.
+  vec2 cell = floor(gl_FragCoord.xy);
+  float grain = noiseAt(cell+17.) + noiseAt(cell+251.) - 1.;
+  float strength = .24 * pow(max(dot(rgb,weights),.002),-.57);
+  color = vec4(rgb * max(0.,1.+grain*strength*(1.-.3*shade)),1.);
 }`
 
 function createRenderer(canvas: HTMLCanvasElement) {
@@ -63,11 +100,13 @@ function createRenderer(canvas: HTMLCanvasElement) {
     return
   }
   gl.useProgram(program)
+  const aspect = gl.getUniformLocation(program, "aspect")
   const time = gl.getUniformLocation(program, "time")
   return {
     draw(seconds: number) {
       gl.viewport(0, 0, canvas.width, canvas.height)
       gl.uniform1f(time, seconds)
+      gl.uniform1f(aspect, canvas.width / canvas.height)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     },
     dispose() {
@@ -82,7 +121,7 @@ export function Atmosphere() {
   const [paused, setPaused] = createSignal(false)
   let sync = () => {}
   onMount(() => {
-    const motion = matchMedia("(min-width: 761px) and (prefers-reduced-motion: no-preference)")
+    const motion = matchMedia("(prefers-reduced-motion: no-preference)")
     let renderer: ReturnType<typeof createRenderer>
     let visible = false,
       lost = false,
@@ -90,8 +129,8 @@ export function Atmosphere() {
       last = 0,
       seconds = 0
     function tick(now: number) {
-      if (now - last >= 1000 / 24) {
-        seconds += Math.min(now - last, 100) / 1000
+      if (now - last >= 1000 / (canvas.width < 761 ? 15 : 24)) {
+        seconds += Math.min(now - last, 250) / 1000
         last = now
         renderer?.draw(seconds)
       }

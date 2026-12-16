@@ -8,7 +8,6 @@ const Home = () => (
     <script>{`document.documentElement.dataset.kbTheme = "dark";`}</script>
     <Atmosphere />
     <article>
-      <img src="/leander.webp" alt="" width="80" height="80" />
       <h1>Leander Riefel</h1>
       <p class="role">Full-stack Software Developer</p>
       <p class="study">Currently studying Computer Science (B.Sc.) at TU Berlin in Germany.</p>

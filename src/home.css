@@ -5,7 +5,9 @@
   overflow: clip;
   display: flex;
   align-items: center;
-  padding: 80px 9vw 84px max(9vw, (100vw - 1060px)/2);
+  padding: 80px 6vw;
+  justify-content: center;
+  text-align: center;
   background: #050609;
   color: #eeeef0;
   letter-spacing: -0.02em;
@@ -22,14 +24,7 @@
   background: url("./assets/atmosphere.webp") center / 100% 100% no-repeat;
 }
 .profile article {
-  width: min(100%, 458px);
-}
-.profile img {
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 1px #ffffff30,
-    0 6px 24px #0005;
-  margin-bottom: 26px;
+  width: min(100%, 490px);
 }
 .profile h1 {
   font-size: clamp(42px, 5.2vw, 72px);
@@ -46,8 +41,9 @@
 .study {
   font-size: 17px;
   line-height: 1.55;
+  margin-inline: auto;
   max-width: 37ch;
-  color: #a4a7ad;
+  color: #bec4cf;
   margin-top: 18px;
   text-wrap: balance;
 }
@@ -57,6 +53,11 @@
 .profile nav {
   display: flex;
   align-items: center;
+}
+.stack,
+.building,
+.profile nav {
+  justify-content: center;
 }
 .stack {
   margin-top: 14px;
@@ -78,7 +79,7 @@
   border-top: 1px solid #ffffff1a;
   padding-top: 26px;
   gap: 16px;
-  color: #a4a7ad;
+  color: #bec4cf;
   font-size: 15px;
 }
 .profile a {
@@ -149,28 +150,13 @@
   bottom: 12px;
   display: flex;
   align-items: center;
-  color: #a4a7ad;
+  color: #bec4cf;
   cursor: pointer;
   width: 40px;
   height: 40px;
   border-radius: 50%;
 }
 @media (max-width: 760px) {
-  .profile {
-    padding: clamp(105px, 24svh, 240px) 6vw 84px;
-    align-items: flex-start;
-  }
-  .atmosphere {
-    height: min(58svh, 520px);
-    background-size: cover;
-    background-position: right center;
-    mask-image: linear-gradient(black, transparent 95%);
-  }
-  .profile img {
-    width: 68px;
-    height: 68px;
-    margin-bottom: 22px;
-  }
   .profile h1 {
     font-size: clamp(39px, 11vw, 56px);
   }
@@ -191,11 +177,6 @@
     padding: 0 10px;
   }
 }
-@media (min-width: 761px) and (max-width: 1000px) {
-  .atmosphere {
-    mask-image: linear-gradient(to right, transparent 25%, black 82%);
-  }
-}
 @media (max-width: 379px) {
   .building span {
     width: 100%;
@@ -213,4 +194,17 @@
   .profile nav {
     gap: 6px;
   }
+}
+@media (max-aspect-ratio: 17/20) {
+  .atmosphere {
+    background-image: url("./assets/atmosphere-portrait.webp");
+  }
+}
+.profile button {
+  background-color: #060c18a8;
+  color: #d2d5da;
+}
+.profile button:hover {
+  background-color: #1d2636;
+  color: white;
 }
