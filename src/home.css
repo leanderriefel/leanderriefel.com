@@ -117,8 +117,7 @@
   gap: 10px;
   text-shadow: none;
 }
-.profile nav a,
-.motion {
+.profile nav a {
   border-radius: 10px;
   border: 1px solid #ffffff1a;
   box-shadow:
@@ -138,37 +137,14 @@
   color: #121316;
   background: #eeeef0;
 }
-.profile a:hover,
-.motion:hover {
+.profile a:hover {
   color: white;
 }
-.profile nav a:hover,
-.motion:hover {
+.profile nav a:hover {
   background-color: #ffffff20;
 }
 .profile nav a:first-child:hover {
   background: white;
-}
-.background-controls {
-  position: fixed;
-  display: flex;
-  gap: 8px;
-  right: 60px;
-  bottom: 12px;
-}
-.background-controls button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 40px;
-  cursor: pointer;
-  border-radius: 20px;
-}
-.next-background {
-  gap: 4px;
-  padding: 0 10px 0 15px;
-  font-size: 13px;
-  border: 1px solid #ffffff1a;
 }
 @media (max-width: 760px) {
   .profile h1 {
@@ -213,12 +189,4 @@
   .atmosphere::after {
     --shade-size: 165% max(460px, 52vh);
   }
-}
-.profile button {
-  background-color: #060c18a8;
-  color: #d2d5da;
-}
-.profile button:hover {
-  background-color: #1d2636;
-  color: white;
 }

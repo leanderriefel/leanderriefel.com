@@ -1,5 +1,4 @@
-import { createSignal, onCleanup, onMount, Show } from "solid-js"
-import { ChevronRight, Pause, Play } from "lucide-solid"
+import { createSignal, onCleanup, onMount } from "solid-js"
 
 import type { createRenderer } from "./atmosphere-renderer"
 
@@ -11,13 +10,8 @@ const fadeSeconds = 2.5
 export function Atmosphere() {
   let canvas!: HTMLCanvasElement
   const [active, setActive] = createSignal(false)
-  const [paused, setPaused] = createSignal(false)
-  const [index, setIndex] = createSignal(0)
-  const [animate, setAnimate] = createSignal(false)
-  let sync = () => {}
-  let next = () => {}
   onMount(() => {
-    setIndex(Math.floor(Math.random() * presets.length))
+    let index = Math.floor(Math.random() * presets.length)
     const motion = matchMedia("(prefers-reduced-motion: no-preference)")
     let renderer: Awaited<ReturnType<typeof createRenderer>> | undefined
     let disposed = false
@@ -26,28 +20,24 @@ export function Atmosphere() {
       frame = 0,
       last = 0,
       seconds = 0
-    let from = index(),
+    let from = index,
       changedAt = 0,
       fade = 0
-    function advance(duration: number) {
-      from = index()
+    function advance() {
+      from = index
       changedAt = seconds
-      fade = duration
-      setIndex((from + 1) % presets.length)
+      fade = fadeSeconds
+      index = (from + 1) % presets.length
     }
     function draw() {
       const elapsed = seconds - changedAt
-      renderer?.draw(seconds, index(), from, fade ? Math.min(1, elapsed / fade) : 1)
-    }
-    next = () => {
-      advance(animate() && !paused() ? 0.55 : 0)
-      if (active()) draw()
+      renderer?.draw(seconds, index, from, fade ? Math.min(1, elapsed / fade) : 1)
     }
     function tick(now: number) {
       if (now - last >= 1000 / (canvas.width < 761 ? 15 : 24)) {
         seconds += Math.min(now - last, 250) / 1000
         last = now
-        if (seconds - changedAt >= cycleSeconds) advance(fadeSeconds)
+        if (seconds - changedAt >= cycleSeconds) advance()
         draw()
       }
       frame = requestAnimationFrame(tick)
@@ -76,9 +66,8 @@ export function Atmosphere() {
         stop()
       }
     }
-    sync = () => {
+    function sync() {
       cancelAnimationFrame(frame)
-      setAnimate(motion.matches)
       if (!motion.matches) fade = 0
       if (!visible || document.hidden) return
       if (!renderer) {
@@ -95,7 +84,7 @@ export function Atmosphere() {
       draw()
       setActive(true)
       last = performance.now()
-      if (animate() && !paused()) frame = requestAnimationFrame(tick)
+      if (motion.matches) frame = requestAnimationFrame(tick)
     }
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
@@ -117,38 +106,13 @@ export function Atmosphere() {
     })
   })
   return (
-    <>
-      <div class="atmosphere" aria-hidden="true">
-        <canvas
-          ref={(element) => {
-            canvas = element
-          }}
-          style={{ opacity: active() ? 1 : 0 }}
-        />
-      </div>
-      <Show when={active()}>
-        <div class="background-controls">
-          <button
-            class="next-background"
-            aria-label={`Next background, currently ${presets[index()]}`}
-            onClick={() => next()}
-          >
-            {presets[index()]} <ChevronRight />
-          </button>
-          <Show when={animate()}>
-            <button
-              class="motion"
-              aria-label={paused() ? "Play background" : "Pause background"}
-              onClick={() => {
-                setPaused(!paused())
-                sync()
-              }}
-            >
-              {paused() ? <Play /> : <Pause />}
-            </button>
-          </Show>
-        </div>
-      </Show>
-    </>
+    <div class="atmosphere" aria-hidden="true">
+      <canvas
+        ref={(element) => {
+          canvas = element
+        }}
+        style={{ opacity: active() ? 1 : 0 }}
+      />
+    </div>
   )
 }
