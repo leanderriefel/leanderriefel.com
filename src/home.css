@@ -28,10 +28,21 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse max(390px, 34vw) max(320px, 41vh), #03040af0 0%, #03040ad9 43%, transparent 100%);
+  --shade-size: max(540px, 48vw) max(430px, 54vh);
+  background: radial-gradient(
+    ellipse var(--shade-size),
+    #000b 0%,
+    #000000a6 15%,
+    #00000080 30%,
+    #00000050 45%,
+    #00000027 60%,
+    #0000000c 78%,
+    transparent 100%
+  );
 }
 .profile article {
   width: min(100%, 490px);
+  text-shadow: 0 1px 6px #0009;
 }
 .profile h1 {
   font-size: clamp(42px, 5.2vw, 72px);
@@ -101,6 +112,7 @@
 }
 .profile nav {
   gap: 10px;
+  text-shadow: none;
 }
 .profile nav a,
 .motion {
@@ -203,7 +215,7 @@
     transform: translate(-50%, -50%) rotate(90deg);
   }
   .atmosphere::after {
-    background: radial-gradient(ellipse 96% max(330px, 37vh), #03040af0 0%, #03040ad9 51%, transparent 100%);
+    --shade-size: 165% max(460px, 52vh);
   }
 }
 .profile button {
