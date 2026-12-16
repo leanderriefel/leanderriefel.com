@@ -1,104 +1,66 @@
+import { ArrowUpRight, Github, Mail } from "lucide-solid"
 import { LegalInfo } from "~/components/legal-info"
+import { Atmosphere } from "~/components/atmosphere"
+import "~/home.css"
 
-const Home = () => {
-  return (
-    <>
-      <script>{`document.documentElement.dataset.kbTheme = "dark";`}</script>
-      <div class="flex min-h-screen w-full flex-col items-center justify-center gap-4 bg-desktop-background p-8 font-mono text-foreground">
-        <h1 class="text-xl font-bold">Leander Riefel</h1>
-        <h2 class="text-center">
-          Full-stack Software Developer
-          <br />
-          Currently studying Computer Science (B.Sc.) at TU Berlin in Germany.
-        </h2>
-        <h3>
-          <a href="https://react.dev" target="_blank" rel="noreferrer">
-            React
-          </a>
-          /
-          <a href="https://www.solidjs.com" target="_blank" rel="noreferrer">
-            Solid
-          </a>
-          {" | "}
-          <a href="https://kotlinlang.org" target="_blank" rel="noreferrer">
-            Kotlin
-          </a>
-          /
-          <a href="https://www.java.com" target="_blank" rel="noreferrer">
-            Java
-          </a>
-        </h3>
-        <div class="w-full max-w-fit space-y-4 text-left max-sm:text-sm">
-          <div>
-            <p>
-              Currently building:{" "}
-              <a
-                href="https://quieter.email"
-                target="_blank"
-                rel="noreferrer"
-                class="text-primary underline underline-offset-4"
-              >
-                quieter.email
-              </a>{" "}
-              /{" "}
-              <a
-                href="https://github.com/quieter-email/quieter"
-                target="_blank"
-                rel="noreferrer"
-                class="text-primary underline underline-offset-4"
-              >
-                GitHub
-              </a>
-            </p>
-          </div>
-          <div>
-            <p>Contact:</p>
-            <ul>
-              <li class="ml-4 list-disc">
-                Email:{" "}
-                <a
-                  href="mailto:riefel.leander@gmail.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  class="text-primary underline underline-offset-4"
-                >
-                  riefel.leander@gmail.com
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <p>Socials:</p>
-            <ul>
-              <li class="ml-4 list-disc">
-                GitHub:{" "}
-                <a
-                  href="https://github.com/leanderriefel"
-                  target="_blank"
-                  rel="noreferrer"
-                  class="text-primary underline underline-offset-4"
-                >
-                  https://github.com/leanderriefel
-                </a>
-              </li>
-              <li class="ml-4 list-disc">
-                Twitter (X):{" "}
-                <a
-                  href="https://x.com/leanderriefel"
-                  target="_blank"
-                  rel="noreferrer"
-                  class="text-primary underline underline-offset-4"
-                >
-                  https://x.com/leanderriefel
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <LegalInfo />
+const Home = () => (
+  <main class="profile">
+    <script>{`document.documentElement.dataset.kbTheme = "dark";`}</script>
+    <Atmosphere />
+    <article>
+      <img src="/leander.webp" alt="" width="80" height="80" />
+      <h1>Leander Riefel</h1>
+      <p class="role">Full-stack Software Developer</p>
+      <p class="study">Currently studying Computer Science (B.Sc.) at TU Berlin in Germany.</p>
+      <div class="stack">
+        <a target="_blank" rel="noreferrer" href="https://react.dev">
+          React
+        </a>{" "}
+        /{" "}
+        <a target="_blank" rel="noreferrer" href="https://www.solidjs.com">
+          Solid
+        </a>
+        <span />
+        <a target="_blank" rel="noreferrer" href="https://kotlinlang.org">
+          Kotlin
+        </a>{" "}
+        /{" "}
+        <a target="_blank" rel="noreferrer" href="https://www.java.com">
+          Java
+        </a>
       </div>
-    </>
-  )
-}
-
+      <div class="building">
+        <span>Currently building</span>
+        <a target="_blank" rel="noreferrer" class="project" href="https://quieter.email">
+          <i />
+          quieter.email <ArrowUpRight />
+        </a>
+        <a target="_blank" rel="noreferrer" href="https://github.com/quieter-email/quieter">
+          GitHub <ArrowUpRight />
+        </a>
+      </div>
+      <nav aria-label="Contact and socials">
+        <a href="mailto:riefel.leander@gmail.com">
+          <Mail />
+          riefel.leander@gmail.com
+        </a>
+        <a target="_blank" rel="noreferrer" href="https://github.com/leanderriefel" aria-label="GitHub" title="GitHub">
+          <Github />
+        </a>
+        <a
+          target="_blank"
+          rel="noreferrer"
+          href="https://x.com/leanderriefel"
+          aria-label="Twitter (X)"
+          title="Twitter (X)"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.9 2H22l-7.2 8.3L23 22h-6.5l-5.2-7.4L4.9 22H1.7l8.1-9.3L2 2h6.7l4.7 6.6zm-1.3 18h1.8L7.7 3.9H5.8z" />
+          </svg>
+        </a>
+      </nav>
+    </article>
+    <LegalInfo />
+  </main>
+)
 export default Home
