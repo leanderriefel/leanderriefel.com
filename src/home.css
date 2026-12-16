@@ -13,6 +13,7 @@
   letter-spacing: -0.02em;
 }
 .atmosphere,
+.atmosphere img,
 .atmosphere canvas {
   position: absolute;
   inset: 0;
@@ -21,7 +22,13 @@
 }
 .atmosphere {
   z-index: -1;
-  background: url("./assets/atmosphere.webp") center / 100% 100% no-repeat;
+  container-type: size;
+}
+.atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse max(390px, 34vw) max(320px, 41vh), #03040af0 0%, #03040ad9 43%, transparent 100%);
 }
 .profile article {
   width: min(100%, 490px);
@@ -127,17 +134,26 @@
 .profile nav a:first-child:hover {
   background: white;
 }
-.motion {
-  position: absolute;
+.background-controls {
+  position: fixed;
+  display: flex;
+  gap: 8px;
   right: 60px;
   bottom: 12px;
+}
+.background-controls button {
   display: flex;
   align-items: center;
-  color: #bec4cf;
-  cursor: pointer;
-  width: 40px;
+  justify-content: center;
   height: 40px;
-  border-radius: 50%;
+  cursor: pointer;
+  border-radius: 20px;
+}
+.next-background {
+  gap: 4px;
+  padding: 0 10px 0 15px;
+  font-size: 13px;
+  border: 1px solid #ffffff1a;
 }
 @media (max-width: 760px) {
   .profile h1 {
@@ -179,8 +195,15 @@
   }
 }
 @media (max-aspect-ratio: 17/20) {
-  .atmosphere {
-    background-image: url("./assets/atmosphere-portrait.webp");
+  .atmosphere img {
+    width: 100cqh;
+    height: 100cqw;
+    max-width: none;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  .atmosphere::after {
+    background: radial-gradient(ellipse 96% max(330px, 37vh), #03040af0 0%, #03040ad9 51%, transparent 100%);
   }
 }
 .profile button {
