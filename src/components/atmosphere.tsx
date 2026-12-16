@@ -9,6 +9,8 @@ void main(){
 }`
 
 // WebGL adaptation of quieter.email's landing shader (see quieter-LICENSE).
+// shaders.quieter.email · seed 33, five ribbons, 53° ± 16°, softness .245, spacing .47, variation .45.
+// Bake the studio composition into GLSL to avoid regenerating it at runtime.
 const fragment = `#version 300 es
 precision highp float;
 in vec2 uv;
@@ -23,10 +25,10 @@ float noiseAt(vec2 cell) {
 }
 
 vec3 gradient(float x) {
-  vec3 c = mix(vec3(.008,.016,.039), vec3(.039,.090,.157), min(x/.24, 1.));
-  c = mix(c, vec3(.173,.290,.420), clamp((x-.24)/.22,0.,1.));
-  c = mix(c, vec3(.525,.663,.792), clamp((x-.46)/.28,0.,1.));
-  return mix(c, vec3(.863,.925,.984), max(0.,(x-.74)/.26));
+  vec3 c = mix(vec3(.016,.016,.043), vec3(.071,.067,.180), min(x/.24, 1.));
+  c = mix(c, vec3(.318,.286,.565), clamp((x-.24)/.22,0.,1.));
+  c = mix(c, vec3(.647,.620,.910), clamp((x-.46)/.28,0.,1.));
+  return mix(c, vec3(.906,.980,1.), max(0.,(x-.74)/.26));
 }
 
 float glow(vec2 p) {
@@ -35,8 +37,8 @@ float glow(vec2 p) {
 
 // Each ribbon has its own offset, width, gain and peak along the axis.
 float ribbon(vec2 p, float spread, vec4 shape, vec2 phase) {
-  float center = shape.x * spread + .077 * sin(p.x*2.3 + phase.x);
-  float width = shape.y * (1. + .4*sin(p.x*1.6 + phase.y));
+  float center = shape.x * spread + .1365 * sin(p.x*2.3 + phase.x);
+  float width = shape.y * (1. + .49*sin(p.x*1.6 + phase.y));
   float along = (p.x-shape.w)/.75;
   float across = (p.y-center)/max(width,.08);
   return min(.98, shape.z * (.18+.82*exp(-along*along)) * exp(-across*across));
@@ -46,32 +48,36 @@ void main() {
   float wide = smoothstep(.6,1.3,aspect);
   vec2 center = uv-.5;
   vec2 p = aspect < .85 ? vec2(center.y,-center.x)*vec2(1.8,1.6) : center*vec2(mix(1.15,1.7,wide),2.1);
-  vec4 phase = vec4(1.763,5.323,2.889,3.323) + time*vec4(.043,-.060,.051,-.034);
-  vec2 q = p + .12*vec2(
+  p.x = -p.x;
+  float t = time * 1.6;
+  vec4 phase = vec4(4.23509,2.88347,2.65129,1.9403) + t*vec4(.05,-.07,.06,-.04);
+  vec2 q = p + .19*vec2(
     sin(p.y*2.1+phase.x) + .5*sin(p.x*1.7-p.y*1.1+phase.y),
     sin(p.x*1.9+phase.z) + .5*sin(p.y*1.6+p.x*1.3+phase.w)
   );
-  vec2 axis = mat2(.986,-.167,.167,.986)*q;
-  axis.y -= .22*sin(axis.x*1.7+phase.x);
-  float spread = mix(.45,1.,smoothstep(-1.1,1.,axis.x));
-  vec2 drift = time*vec2(.068,-.051);
-  float a = ribbon(axis,spread,vec4(-.58,.345,.95,.79),vec2(3.033,4.733)+drift);
-  float b = ribbon(axis,spread,vec4(.019,.46,1.,-.828),vec2(1.869,2.881)-drift);
-  float c = ribbon(axis,spread,vec4(.87,.45,.65,.55),vec2(.365,5.325)+drift);
-  float light = 1.-(1.-a)*(1.-b)*(1.-c);
-  light += .05*(glow((p-vec2(.5,-.1))/vec2(.9,.6))+glow((p-vec2(-.6,.3))/vec2(.7,.5)));
+  vec2 axis = mat2(.64361,-.76535,.76535,.64361)*q;
+  axis.y -= .39*sin(axis.x*1.7+phase.x);
+  float spread = mix(.38,1.,smoothstep(-1.1,1.,axis.x));
+  vec2 drift = t*vec2(.08,-.06);
+  float a = ribbon(axis,spread,vec4(-.96583,.29757,.67051,-.58864),vec2(4.73858,2.41342)+drift);
+  float b = ribbon(axis,spread,vec4(-.48483,.31016,.72296,.68977),vec2(.7461,3.79973)-drift);
+  float c = ribbon(axis,spread,vec4(.01377,.1936,1.,-.83932),vec2(5.70057,5.37171)+drift);
+  float d = ribbon(axis,spread,vec4(.44741,.29151,.60002,.72215),vec2(3.54775,5.11174)-drift);
+  float e = ribbon(axis,spread,vec4(1.03354,.23148,.50878,-.49162),vec2(5.61559,5.44565)+drift);
+  float light = 1.-(1.-a)*(1.-b)*(1.-c)*(1.-d)*(1.-e);
+  light += .06*(glow((p-vec2(.5,-.1))/vec2(.9,.6))+glow((p-vec2(-.6,.3))/vec2(.7,.5)));
 
   float shade = glow(p/vec2(.65,.8));
-  light = pow(clamp(light*(1.-.85*shade)*.92,0.,1.),1.6);
+  light = pow(clamp(light*(1.-.88*shade)*1.08,0.,1.),1.42);
   vec3 rgb = gradient(light);
-  vec3 hue = mix(vec3(.247,.498,.769), vec3(.294,.435,.816), b/(a+b+c+.001));
+  vec3 hue = mix(vec3(.275,.796,.851),vec3(.502,.404,.933),(b+d)/(a+b+c+d+e+.001));
   vec3 weights = vec3(.2126,.7152,.0722);
-  rgb = mix(rgb, hue*dot(rgb,weights)/dot(hue,weights), .3*(1.-.7*smoothstep(.6,1.,light)));
+  rgb = mix(rgb, hue*dot(rgb,weights)/dot(hue,weights), .48*(1.-.7*smoothstep(.6,1.,light)));
 
   // Keep the film grain fixed as the light moves through it.
   vec2 cell = floor(gl_FragCoord.xy);
   float grain = noiseAt(cell+17.) + noiseAt(cell+251.) - 1.;
-  float strength = .24 * pow(max(dot(rgb,weights),.002),-.57);
+  float strength = .17 * pow(max(dot(rgb,weights),.002),-.49);
   color = vec4(rgb * max(0.,1.+grain*strength*(1.-.3*shade)),1.);
 }`
 

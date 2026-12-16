@@ -11,23 +11,6 @@ const Home = () => (
       <h1>Leander Riefel</h1>
       <p class="role">Full-stack Software Developer</p>
       <p class="study">Currently studying Computer Science (B.Sc.) at TU Berlin in Germany.</p>
-      <div class="stack">
-        <a target="_blank" rel="noreferrer" href="https://react.dev">
-          React
-        </a>{" "}
-        /{" "}
-        <a target="_blank" rel="noreferrer" href="https://www.solidjs.com">
-          Solid
-        </a>
-        <span />
-        <a target="_blank" rel="noreferrer" href="https://kotlinlang.org">
-          Kotlin
-        </a>{" "}
-        /{" "}
-        <a target="_blank" rel="noreferrer" href="https://www.java.com">
-          Java
-        </a>
-      </div>
       <div class="building">
         <span>Currently building</span>
         <a target="_blank" rel="noreferrer" class="project" href="https://quieter.email">
@@ -39,9 +22,9 @@ const Home = () => (
         </a>
       </div>
       <nav aria-label="Contact and socials">
-        <a href="mailto:riefel.leander@gmail.com">
+        <a href="mailto:leander@quieter.email">
           <Mail />
-          riefel.leander@gmail.com
+          leander@quieter.email
         </a>
         <a target="_blank" rel="noreferrer" href="https://github.com/leanderriefel" aria-label="GitHub" title="GitHub">
           <Github />

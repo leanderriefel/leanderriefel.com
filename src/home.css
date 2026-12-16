@@ -47,32 +47,15 @@
   margin-top: 18px;
   text-wrap: balance;
 }
-.stack,
 .building,
 .profile a,
 .profile nav {
   display: flex;
   align-items: center;
 }
-.stack,
 .building,
 .profile nav {
   justify-content: center;
-}
-.stack {
-  margin-top: 14px;
-  gap: 10px;
-  font-size: 15px;
-  color: #616670;
-}
-.stack a {
-  color: #d2d5da;
-}
-.stack span {
-  width: 1px;
-  height: 13px;
-  background: #ffffff30;
-  margin: 0 5px;
 }
 .building {
   margin: 32px 0 26px;

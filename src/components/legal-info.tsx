@@ -50,8 +50,8 @@ export const LegalInfo = () => {
                   </a>
                 </li>
                 <li>
-                  <a href="mailto:riefel.leander@gmail.com" class="text-primary hover:underline">
-                    riefel.leander@gmail.com
+                  <a href="mailto:leander@quieter.email" class="text-primary hover:underline">
+                    leander@quieter.email
                   </a>
                 </li>
                 <li>
