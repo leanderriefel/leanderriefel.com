@@ -8,12 +8,11 @@
   padding: 80px 6vw;
   justify-content: center;
   text-align: center;
-  background: #050609;
+  background: black;
   color: #eeeef0;
   letter-spacing: -0.02em;
 }
 .atmosphere,
-.atmosphere img,
 .atmosphere canvas {
   position: absolute;
   inset: 0;
@@ -22,7 +21,11 @@
 }
 .atmosphere {
   z-index: -1;
-  container-type: size;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atmosphere canvas {
+    transition: opacity 280ms ease-out;
+  }
 }
 .atmosphere::after {
   content: "";
@@ -207,13 +210,6 @@
   }
 }
 @media (max-aspect-ratio: 17/20) {
-  .atmosphere img {
-    width: 100cqh;
-    height: 100cqw;
-    max-width: none;
-    inset: 50% auto auto 50%;
-    transform: translate(-50%, -50%) rotate(90deg);
-  }
   .atmosphere::after {
     --shade-size: 165% max(460px, 52vh);
   }
