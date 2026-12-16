@@ -1,0 +1,193 @@
+.profile {
+  min-height: 100svh;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  align-items: center;
+  padding: 80px 6vw;
+  justify-content: center;
+  text-align: center;
+  background: #050609;
+  color: #eeeef0;
+  letter-spacing: -0.02em;
+}
+.atmosphere,
+.atmosphere canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.atmosphere {
+  z-index: -1;
+  background: url("./assets/atmosphere.webp") center / 100% 100% no-repeat;
+}
+.profile article {
+  width: min(100%, 490px);
+}
+.profile h1 {
+  font-size: clamp(42px, 5.2vw, 72px);
+  line-height: 1.06;
+  font-weight: 450;
+  letter-spacing: -0.065em;
+}
+.role {
+  font-size: clamp(20px, 2vw, 26px);
+  letter-spacing: -0.04em;
+  color: #d2d5da;
+  margin-top: 8px;
+}
+.study {
+  font-size: 17px;
+  line-height: 1.55;
+  margin-inline: auto;
+  max-width: 37ch;
+  color: #bec4cf;
+  margin-top: 18px;
+  text-wrap: balance;
+}
+.building,
+.profile a,
+.profile nav {
+  display: flex;
+  align-items: center;
+}
+.building,
+.profile nav {
+  justify-content: center;
+}
+.building {
+  margin: 32px 0 26px;
+  border-top: 1px solid #ffffff1a;
+  padding-top: 26px;
+  gap: 16px;
+  color: #bec4cf;
+  font-size: 15px;
+}
+.profile a {
+  gap: 5px;
+  transition:
+    color 0.18s,
+    background-color 0.18s;
+}
+.profile svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.7;
+}
+.project {
+  color: #eeeef0;
+  font-weight: 500;
+}
+.project i {
+  width: 14px;
+  height: 14px;
+  border-radius: 38%;
+  transform: rotate(45deg);
+  background: currentColor;
+  margin: 0 5px 0 2px;
+}
+.building svg {
+  width: 15px;
+  color: #9399a4;
+}
+.profile nav {
+  gap: 10px;
+}
+.profile nav a,
+.motion {
+  border-radius: 10px;
+  border: 1px solid #ffffff1a;
+  box-shadow:
+    inset 0 1px #ffffff08,
+    0 3px 8px #0002;
+  background-color: #ffffff0d;
+  justify-content: center;
+  height: 42px;
+  width: 42px;
+}
+.profile nav a:first-child {
+  width: auto;
+  padding: 0 15px;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #121316;
+  background: #eeeef0;
+}
+.profile a:hover,
+.motion:hover {
+  color: white;
+}
+.profile nav a:hover,
+.motion:hover {
+  background-color: #ffffff20;
+}
+.profile nav a:first-child:hover {
+  background: white;
+}
+.motion {
+  position: absolute;
+  right: 60px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  color: #bec4cf;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+@media (max-width: 760px) {
+  .profile h1 {
+    font-size: clamp(39px, 11vw, 56px);
+  }
+  .study {
+    font-size: 16px;
+  }
+  .building {
+    gap: 12px;
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+  .profile nav {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .profile nav a:first-child {
+    font-size: 13px;
+    padding: 0 10px;
+  }
+}
+@media (max-width: 379px) {
+  .building span {
+    width: 100%;
+  }
+  .building {
+    row-gap: 6px;
+    margin-block: 22px;
+    padding-top: 20px;
+  }
+  .profile nav a:first-child {
+    font-size: 12px;
+    padding-inline: 7px;
+    gap: 6px;
+  }
+  .profile nav {
+    gap: 6px;
+  }
+}
+@media (max-aspect-ratio: 17/20) {
+  .atmosphere {
+    background-image: url("./assets/atmosphere-portrait.webp");
+  }
+}
+.profile button {
+  background-color: #060c18a8;
+  color: #d2d5da;
+}
+.profile button:hover {
+  background-color: #1d2636;
+  color: white;
+}
