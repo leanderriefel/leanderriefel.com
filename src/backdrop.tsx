@@ -30,9 +30,10 @@ export const Backdrop = () => {
   const [layers, setLayers] = useState(() => [createLayer()])
 
   useEffect(() => {
-    if (!navigator.gpu || matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined
+    if (!navigator.gpu) return undefined
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)")
     const interval = setInterval(() => {
-      if (document.hidden) return
+      if (document.hidden || reducedMotion.matches) return
       setLayers((current) => {
         const top = current[current.length - 1]
         return [top, createLayer(top.look)]

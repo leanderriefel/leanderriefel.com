@@ -64,7 +64,7 @@ export const LightField = ({
     if (!canvas) {
       return undefined
     }
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
     let cancelled = false
     let started = false
     let renderer: LightFieldRenderer | null = null
@@ -118,7 +118,7 @@ export const LightField = ({
 
     const updateLoop = () => {
       cancelAnimationFrame(raf)
-      if (renderer && visible && !document.hidden && !reducedMotion && !latest.current.paused) {
+      if (renderer && visible && !document.hidden && !reducedMotion.matches && !latest.current.paused) {
         raf = requestAnimationFrame(render)
       }
     }
@@ -146,6 +146,7 @@ export const LightField = ({
         refreshRef.current = refresh
         resize.observe(canvas)
         document.addEventListener("visibilitychange", updateLoop)
+        reducedMotion.addEventListener("change", updateLoop)
       } catch (error) {
         // Browsers without WebGPU keep the dark panel behind the copy.
         if (import.meta.env.DEV) {
@@ -181,6 +182,7 @@ export const LightField = ({
       intersection.disconnect()
       resize.disconnect()
       document.removeEventListener("visibilitychange", updateLoop)
+      reducedMotion.removeEventListener("change", updateLoop)
       refreshRef.current = null
       delete canvas.dataset.ready
       renderer?.dispose()
