@@ -4,21 +4,12 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "lib": ["DOM", "DOM.Iterable", "ESNext"],
-    "allowSyntheticDefaultImports": true,
-    "esModuleInterop": true,
-    "preserveSymlinks": true,
-    "jsx": "preserve",
-    "jsxImportSource": "solid-js",
-    "allowJs": true,
+    "jsx": "react-jsx",
     "noEmit": true,
     "strict": true,
     "skipLibCheck": true,
-    "types": ["vinxi/types/client", "vgpu/client"],
-    "isolatedModules": true,
-    "paths": {
-      "~/*": ["./src/*"]
-    }
+    "types": ["node", "vite/client", "vgpu/client"],
+    "isolatedModules": true
   },
-  "exclude": ["node_modules", ".output", "dist", ".vinxi"],
-  "include": ["src/**/*.ts", "src/**/*.tsx", "*.ts"]
+  "include": ["src", "*.ts"]
 }

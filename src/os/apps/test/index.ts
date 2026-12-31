@@ -1,1 +1,0 @@
-export { TestApp } from "./test"

@@ -10,9 +10,9 @@
     "url": "https://github.com/leanderriefel/leanderriefel.com"
   },
   "scripts": {
-    "dev": "vinxi dev",
-    "build": "vinxi build",
-    "start": "vinxi start",
+    "dev": "vite",
+    "build": "vite build",
+    "start": "vite preview",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "prettier --write .",
@@ -26,39 +26,25 @@
       "prettier --write"
     ]
   },
-  "dependencies": {
-    "@kobalte/core": "^0.13.11",
-    "@solidjs/router": "^0.15.4",
-    "@solidjs/start": "^1.2.1",
-    "@tanstack/solid-store": "^0.8.0",
-    "class-variance-authority": "^0.7.1",
-    "dexie": "^4.2.1",
-    "geist": "^1.5.1",
-    "lucide-solid": "^0.562.0",
-    "motion-solid": "^0.3.0",
-    "solid-js": "^1.9.10",
-    "tailwind-merge": "^3.4.0",
-    "vgpu": "^0.6.0",
-    "vinxi": "^0.5.10"
-  },
-  "devDependencies": {
-    "@eslint/js": "^9.39.2",
-    "@tailwindcss/vite": "^4.1.18",
-    "@types/node": "^25.0.3",
-    "@vgpu/wgsl": "0.6.0",
-    "@webgpu/types": "^0.1.74",
-    "eslint-plugin-solid": "^0.14.5",
-    "globals": "^17.0.0",
-    "husky": "^9.1.7",
-    "lint-staged": "^16.2.7",
-    "oxlint": "^1.36.0",
-    "prettier": "^3.7.4",
-    "prettier-plugin-tailwindcss": "^0.7.2",
-    "tailwindcss": "^4.1.18",
-    "typescript": "^5.9.3"
-  },
   "packageManager": "bun@1.3.5",
-  "resolutions": {
-    "estree-walker": "npm:@benpsnyder/estree-walker@3.0.3"
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@webgpu/types": "^0.1.74",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "oxlint": "^1.100.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^6.0.2",
+    "motion": "^15.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vgpu": "0.6.0"
   }
 }
