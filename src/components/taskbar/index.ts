@@ -1,5 +1,0 @@
-export { TaskbarButton, TaskbarButtons } from "./taskbar-button"
-export { StartMenuButton } from "./start-menu-button"
-export { ClockBar } from "./clock-bar"
-export { TaskbarControls } from "./controls"
-export { OsLogo } from "./os-logo"

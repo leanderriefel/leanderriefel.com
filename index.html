@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Leander Riefel</title>
+    <meta
+      name="description"
+      content="Full-stack Software Developer, studying Computer Science at TU Berlin and building quieter.email."
+    />
+    <link rel="icon" href="/favicon.ico" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="./node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2"
+    />
+    <script>
+      // One visit in ten gets a light look. The text color has to match it before the first paint.
+      document.documentElement.dataset.tone = Math.random() < 0.1 ? "light" : "dark"
+    </script>
+  </head>
+  <body>
+    <div id="app"><!--home--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
