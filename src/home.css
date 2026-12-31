@@ -222,19 +222,18 @@ dialog {
   font-size: 14px;
   text-align: left;
 }
-/* The dialog leaves to this state. It enters from the same one, but solid from the first frame. */
+/* Closed state, which the dialog enters from and leaves to. */
 dialog:not([open]) {
-  opacity: 0;
-  scale: 0.96;
-  filter: blur(6px);
+  scale: 0.9;
+  filter: blur(2px);
 }
 dialog:not([open])::backdrop {
   opacity: 0;
 }
 @starting-style {
   dialog[open] {
-    scale: 0.96;
-    filter: blur(6px);
+    scale: 0.9;
+    filter: blur(2px);
   }
   dialog[open]::backdrop {
     opacity: 0;
