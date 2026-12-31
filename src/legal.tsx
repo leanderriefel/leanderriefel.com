@@ -11,14 +11,12 @@ export const Legal = () => {
       </button>
       <dialog ref={dialog} aria-labelledby="legal-title" closedby="any">
         <div className="legal">
-          <h2 id="legal-title" className="enter" style={step(0)}>
-            Legal & Privacy
-          </h2>
-          <section className="enter" style={step(1)}>
+          <h2 id="legal-title">Legal & Privacy</h2>
+          <section>
             <h3>Privacy</h3>
             <p>This website sets no cookies and stores nothing in your browser.</p>
           </section>
-          <section className="enter" style={step(2)}>
+          <section>
             <h3>Contact</h3>
             <p>Leander Timon Riefel</p>
             <p>
@@ -35,7 +33,7 @@ export const Legal = () => {
               </a>
             </p>
           </section>
-          <form method="dialog" className="enter" style={step(3)}>
+          <form method="dialog">
             <button type="submit">Close</button>
           </form>
         </div>
