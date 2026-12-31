@@ -22,7 +22,7 @@ struct Params {
   ribbons: array<vec4f, 6>,
   // ripple phase, swell phase, tint order from the first ribbon
   ribbonPhases: array<vec4f, 6>,
-  // color, position along the light
+  // OKLab color, position along the light
   stops: array<vec4f, 8>,
   tints: array<vec4f, 6>,
 }
@@ -39,14 +39,40 @@ fn luminance(color: vec3f) -> f32 {
   return dot(color, vec3f(0.2126, 0.7152, 0.0722));
 }
 
+/** max(x, 0) with a rounded corner. */
+fn softRamp(x: f32, corner: f32) -> f32 {
+  return corner * log(1.0 + exp(x / corner));
+}
+
+fn oklabToRgb(lab: vec3f) -> vec3f {
+  let root = vec3f(
+    lab.x + 0.3963377774 * lab.y + 0.2158037573 * lab.z,
+    lab.x - 0.1055613458 * lab.y - 0.0638541728 * lab.z,
+    lab.x - 0.0894841775 * lab.y - 1.291485548 * lab.z,
+  );
+  let lms = root * root * root;
+  let linear = clamp(vec3f(
+    dot(lms, vec3f(4.0767416621, -3.3077115913, 0.2309699292)),
+    dot(lms, vec3f(-1.2684380046, 2.6097574011, -0.3413193965)),
+    dot(lms, vec3f(-0.0041960863, -0.7034186147, 1.707614701)),
+  ), vec3f(0.0), vec3f(1.0));
+  return select(1.055 * pow(linear, vec3f(1.0 / 2.4)) - 0.055, linear * 12.92, linear <= vec3f(0.0031308));
+}
+
+/**
+ * Runs through the stops as one curve. Straight segments would show a crease at every stop.
+ * OKLab keeps the colors between stops vivid, where RGB would turn them gray.
+ */
 fn gradient(light: f32) -> vec3f {
   var color = params.stops[0].rgb;
+  var slope = vec3f(0.0);
   for (var i = 1; i < i32(params.stopCount); i++) {
-    let start = params.stops[i - 1].a;
-    let end = max(params.stops[i].a, start + 0.001);
-    color = mix(color, params.stops[i].rgb, clamp((light - start) / (end - start), 0.0, 1.0));
+    let start = params.stops[i - 1];
+    let next = (params.stops[i].rgb - start.rgb) / max(params.stops[i].a - start.a, 0.001);
+    color += (next - slope) * softRamp(light - start.a, 0.045);
+    slope = next;
   }
-  return color;
+  return oklabToRgb(color);
 }
 
 fn softGlow(p: vec2f, center: vec2f, radius: vec2f) -> f32 {
@@ -85,9 +111,9 @@ fn softGlow(p: vec2f, center: vec2f, radius: vec2f) -> f32 {
     let width = ribbon.y * (1.0 + params.swell * sin(u * 1.6 + phase.y));
     let along = (u - ribbon.w) / 0.75;
     let lit = ribbon.z * mix(0.18, 1.0, exp(-along * along));
-    let across = d / max(width, 0.08);
+    let across = d / max(width * 1.2, 0.12);
     let light = lit * exp(-across * across);
-    dark *= 1.0 - clamp(light, 0.0, 0.98);
+    dark *= 1.0 - 0.98 * light;
     tint += params.tints[(firstTint + i) % tintCount].rgb * light;
     tintWeight += light;
   }
@@ -101,10 +127,12 @@ fn softGlow(p: vec2f, center: vec2f, radius: vec2f) -> f32 {
   // Copy fills most of a narrow screen, so the dimmed area grows with it.
   let copy = mix(vec2f(1.5, 0.7), vec2f(0.72, 0.5), wide);
   // The legal link sits in the bottom right corner.
-  let corner = softGlow(uv, vec2f(1.0, 0.0), mix(vec2f(0.28, 0.1), vec2f(0.11, 0.15), wide));
+  let corner = 0.85 * softGlow(uv, vec2f(1.0, 0.0), mix(vec2f(0.32, 0.12), vec2f(0.14, 0.2), wide));
   let shade = 1.0 - (1.0 - max(softGlow(p, vec2f(0.0, 0.25 * hero), copy), navigation)) * (1.0 - corner);
   light *= 1.0 - params.textShade * shade;
-  light = pow(clamp(light * params.brightness, 0.0, 1.0), params.contrast);
+  // Rounds off toward full brightness, so highlights have no flat, sharp-edged core.
+  light = 1.0 - softRamp(1.0 - light * params.brightness, 0.04);
+  light = pow(max(light, 0.0), params.contrast);
 
   // Every pixel carries a real color: no alpha, so browsers cannot disagree on blending.
   var color = gradient(light);
